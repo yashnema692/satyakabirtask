@@ -19,10 +19,10 @@ function Signup() {
     const formData = new FormData();
     formData.append("username", username);
     formData.append("email", email);
-    formData.append("password", password);
+         formData.append("password", password);
     formData.append("profilePic", profilePic);
     await axios.post(
-      "http://localhost:5000/api/auth/signup",
+                   "http://localhost:5000/api/auth/signup",
       formData
     );
     alert("Signup successful");
@@ -31,11 +31,11 @@ function Signup() {
   return (
     <div className="container">
       <h2>Signup</h2>
-      <input placeholder="Username" onChange={e => setUsername(e.target.value)} />
+              <input placeholder="Username" onChange={e => setUsername(e.target.value)} />
       <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
-      <input type="password" placeholder="Password" onChange={e => setPassword(e.target.value)} />
+        <input type="password" placeholder="Password" onChange={e => setPassword(e.target.value)} />
       <input type="file" onChange={e => setProfilePic(e.target.files[0])} />
-      <button onClick={signup}>Signup</button>
+        <button onClick={signup}>Signup</button>
       <p>
         Already have an account?{" "}
         <Link to="/login">Login</Link>
